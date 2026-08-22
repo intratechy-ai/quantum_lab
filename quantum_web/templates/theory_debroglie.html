@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}de Broglie Waves — Theory{% endblock %}
+{% block content %}
+<div class="theory-hero">
+  <div>
+    <span class="tag">Theory · 05</span>
+    <h1>de Broglie Wave–Particle Duality</h1>
+    <p>In 1924 Louis de Broglie proposed the symmetric flip side of Einstein's photon: if light — a wave — carries momentum like a particle, then matter — particles — should carry a wavelength like a wave. Three years later electrons were shown to diffract off a nickel crystal exactly as the idea predicted.</p>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 400 200"><circle cx="55" cy="100" r="14" fill="#8b7cf6"/>
+      <path d="M100,100 Q125,55 150,100 T200,100 T250,100 T300,100 T350,100" stroke="#5eead4" stroke-width="2.5" fill="none"/></svg>
+  </div>
+</div>
+
+<div class="section">
+  <h2>The formula</h2>
+  <p>Every moving mass has an associated wavelength — vanishingly small for anything you can hold, but very real for particles light enough to matter:</p>
+  <div class="formula-block">
+    $$\lambda=\frac{h}{p}=\frac{h}{mv}$$
+  </div>
+  <div class="def-list">
+    <div class="row"><span class="sym">λ</span><span class="desc">de Broglie wavelength</span></div>
+    <div class="row"><span class="sym">h</span><span class="desc">Planck's constant, 6.626 × 10⁻³⁴ J·s</span></div>
+    <div class="row"><span class="sym">p = mv</span><span class="desc">momentum — mass times velocity (non-relativistic)</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Calculate a real wavelength</h2>
+  <div class="panel" style="margin-top:14px;">
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:18px;">
+      <button class="btn" data-m="9.11e-31" data-v="2.2e6">Electron in a hydrogen atom</button>
+      <button class="btn" data-m="1.67e-27" data-v="2.2e6">Proton, same speed</button>
+      <button class="btn" data-m="0.145" data-v="40">Thrown baseball</button>
+      <button class="btn" data-m="1200" data-v="27">Car at highway speed</button>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div class="control" style="margin-bottom:0;">
+        <label>Mass (kg)</label>
+        <input type="number" id="dbMass" value="9.11e-31" step="any">
+      </div>
+      <div class="control" style="margin-bottom:0;">
+        <label>Velocity (m/s)</label>
+        <input type="number" id="dbVel" value="2.2e6" step="any">
+      </div>
+    </div>
+    <div class="readout" style="margin-top:16px;">
+      <div class="r"><span>de Broglie wavelength λ</span><span class="v t" id="dbLambda">—</span></div>
+      <div class="r"><span>Compared to a hydrogen atom (~0.1 nm)</span><span class="v" id="dbCompare">—</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Where this actually matters</h2>
+  <div class="example-grid">
+    <div class="example"><span class="num">01</span><h4>Electron microscopes</h4><p>Electrons accelerated to keV energies have wavelengths thousands of times shorter than visible light, giving TEM/SEM resolution far beyond any optical microscope.</p></div>
+    <div class="example"><span class="num">02</span><h4>Neutron diffraction</h4><p>Slow ("thermal") neutrons have wavelengths comparable to atomic spacing, so bouncing them off a crystal reveals structure — especially light atoms like hydrogen that X-rays barely see.</p></div>
+    <div class="example"><span class="num">03</span><h4>Why you don't diffract</h4><p>Plug your own walking speed and mass into the calculator above — the wavelength comes out smaller than a proton, which is exactly why macroscopic objects never show wave behaviour.</p></div>
+    <div class="example"><span class="num">04</span><h4>Matter-wave interferometry</h4><p>Cold-atom interferometers split and recombine an atom's own de Broglie wave to measure gravity and rotation with extraordinary precision — used in next-generation navigation systems.</p></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/debroglie.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Quantum Lab — an interactive quantum mechanics companion{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <span class="kicker">Live · Python-computed · Interactive</span>
+  <h1>Watch the <span class="accent">Schrödinger equation</span> answer back.</h1>
+  <p class="lede">Six quantum mechanics phenomena, each with a working simulator, the exact formulas behind it, and the real devices — tunnel diodes, STM tips, lasers, MRI scanners — that depend on it. Every curve you see is solved by NumPy on the server, not a pre-rendered picture.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="{{ url_for('simulator') }}">Open the tunnelling simulator →</a>
+    <a class="btn" href="{{ url_for('formulas') }}">Browse the formula reference</a>
+  </div>
+</section>
+
+<div class="card-grid">
+
+  <a class="card" href="{{ url_for('theory_tunneling') }}">
+    <svg viewBox="0 0 240 64"><rect x="120" y="6" width="26" height="52" fill="#fbbf24" opacity=".28"/>
+      <path d="M0,32 Q15,20 30,32 T60,32 T90,32 L110,32 Q125,10 140,32 Q150,46 160,32 L180,32 Q195,20 210,32 T240,32" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+      <path d="M160,32 Q175,24 190,32 T220,32" stroke="#f472b6" stroke-width="2.5" fill="none"/></svg>
+    <span class="eyebrow">01 · Tunnelling</span>
+    <h3>Barrier Tunnelling</h3>
+    <p>A particle crosses a wall it shouldn't classically be able to climb. Set the energy, barrier height and width, watch T update live.</p>
+    <span class="go">Explore the theory →</span>
+  </a>
+
+  <a class="card" href="{{ url_for('theory_box') }}">
+    <svg viewBox="0 0 240 64"><rect x="10" y="4" width="4" height="56" fill="#262a3d"/><rect x="226" y="4" width="4" height="56" fill="#262a3d"/>
+      <path d="M14,32 Q65,4 118,32 T226,32" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+      <path d="M14,32 Q45,50 76,32 T138,32 T200,32 T226,32" stroke="#8b7cf6" stroke-width="1.6" fill="none" opacity=".6"/></svg>
+    <span class="eyebrow">02 · Confinement</span>
+    <h3>Particle in a Box</h3>
+    <p>Trap a particle between two infinite walls and its energy locks into discrete rungs. The starting point for every band-structure argument.</p>
+    <span class="go">Explore the theory →</span>
+  </a>
+
+  <a class="card" href="{{ url_for('theory_oscillator') }}">
+    <svg viewBox="0 0 240 64"><path d="M20,58 Q120,-30 220,58" stroke="#fbbf24" stroke-width="1.6" fill="none" opacity=".5"/>
+      <path d="M60,32 Q90,10 120,32 T180,32" stroke="#5eead4" stroke-width="2.5" fill="none"/></svg>
+    <span class="eyebrow">03 · Vibration</span>
+    <h3>Harmonic Oscillator</h3>
+    <p>The quantum spring: molecular bonds, phonons and photon modes all reduce to this one solvable potential. Step through levels n = 0…5.</p>
+    <span class="go">Explore the theory →</span>
+  </a>
+
+  <a class="card" href="{{ url_for('theory_uncertainty') }}">
+    <svg viewBox="0 0 240 64"><path d="M20,50 Q60,50 70,32 Q80,10 100,10 Q120,10 130,32 Q140,50 180,50" stroke="#f472b6" stroke-width="2.5" fill="none"/>
+      <path d="M150,50 Q175,50 185,32 Q195,10 210,10" stroke="#5eead4" stroke-width="1.6" fill="none" opacity=".55" stroke-dasharray="3 4"/></svg>
+    <span class="eyebrow">04 · The Limit</span>
+    <h3>Heisenberg Uncertainty</h3>
+    <p>Squeeze a wave packet's position and its momentum spread fights back. Drag one slider and watch the trade-off enforce itself.</p>
+    <span class="go">Explore the theory →</span>
+  </a>
+
+  <a class="card" href="{{ url_for('theory_debroglie') }}">
+    <svg viewBox="0 0 240 64"><circle cx="34" cy="32" r="8" fill="#8b7cf6"/>
+      <path d="M60,32 Q75,14 90,32 T120,32 T150,32 T180,32 T210,32" stroke="#5eead4" stroke-width="2.5" fill="none"/></svg>
+    <span class="eyebrow">05 · Duality</span>
+    <h3>de Broglie Waves</h3>
+    <p>Every particle is also a wave — plug in a mass and a speed, from an electron to a thrown baseball, and see how big λ really is.</p>
+    <span class="go">Explore the theory →</span>
+  </a>
+
+  <a class="card" href="{{ url_for('formulas') }}">
+    <svg viewBox="0 0 240 64"><text x="50%" y="55%" text-anchor="middle" font-size="34" fill="#fbbf24" font-family="Georgia, serif" opacity=".8">∫ψ</text></svg>
+    <span class="eyebrow">Reference</span>
+    <h3>Formula Sheet</h3>
+    <p>Every equation used across the site, collected in one place with every symbol defined — built for revision, not re-derivation.</p>
+    <span class="go">Open the reference →</span>
+  </a>
+
+</div>
+
+<section class="panel hero-scope" style="margin-top:12px;">
+  <h2 style="margin-bottom:6px;">How this site is built</h2>
+  <p style="margin-bottom:0;">A Flask backend (<code>app.py</code>) solves each system with NumPy — the boundary-matching matrix for tunnelling, Hermite polynomials for the oscillator, a Fourier-limited Gaussian for uncertainty — and returns JSON. The browser only draws it, with Plotly. Nothing quantum happens in JavaScript.</p>
+</section>
+
+{% endblock %}

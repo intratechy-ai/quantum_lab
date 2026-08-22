@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Tunnelling — Theory{% endblock %}
+{% block content %}
+<div class="theory-hero">
+  <div>
+    <span class="tag">Theory · 01</span>
+    <h1>Quantum Tunnelling</h1>
+    <p>Classically, a ball rolled at a hill shorter than its energy always gets over, and a ball rolled at a wall taller than its energy always bounces back — 100% of the time, no exceptions. Quantum mechanically, neither is true. A particle's wavefunction doesn't stop dead at a barrier; it decays exponentially inside it and can re-emerge on the far side, still moving forward, with a *probability* that depends on the barrier's height and width.</p>
+    <a class="btn primary" href="{{ url_for('simulator') }}">Try the live simulator →</a>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 400 200"><rect x="180" y="20" width="60" height="160" fill="#fbbf24" opacity=".15"/>
+      <line x1="180" y1="180" x2="180" y2="20" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4 4" opacity=".4"/>
+      <line x1="240" y1="180" x2="240" y2="20" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4 4" opacity=".4"/>
+      <path d="M20,100 Q40,80 60,100 T100,100 T140,100 T170,100" stroke="#5eead4" stroke-width="2.5" fill="none"/>
+      <path d="M170,100 C190,105 195,140 210,140 C225,140 230,105 240,100" stroke="#5eead4" stroke-width="2.5" fill="none" opacity=".85"/>
+      <path d="M240,100 Q265,80 285,100 T330,100 T380,100" stroke="#f472b6" stroke-width="2.5" fill="none"/>
+      <text x="205" y="14" fill="#8b8fa8" font-size="12" font-family="JetBrains Mono" text-anchor="middle">V₀</text>
+    </svg>
+  </div>
+</div>
+
+<div class="section">
+  <h2>The three regions</h2>
+  <p>Split space at the barrier's edges (x = 0 and x = a) and solve the time-independent Schrödinger equation in each piece separately:</p>
+  <div class="formula-block">
+    $$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi$$
+  </div>
+  <div class="def-list">
+    <div class="row"><span class="sym">Region I</span><span class="desc">x &lt; 0 — incoming plus reflected wave: $\psi_I=e^{ikx}+re^{-ikx}$</span></div>
+    <div class="row"><span class="sym">Region II</span><span class="desc">0 ≤ x ≤ a — inside the barrier: $\psi_{II}=Ce^{\kappa x}+De^{-\kappa x}$</span></div>
+    <div class="row"><span class="sym">Region III</span><span class="desc">x &gt; a — transmitted wave only: $\psi_{III}=te^{ikx}$</span></div>
+  </div>
+  <p style="margin-top:14px;">Matching ψ and dψ/dx at both boundaries gives four linear equations in r, C, D, t — a 4×4 complex system the simulator solves exactly, for any E, including above the barrier.</p>
+</div>
+
+<div class="section">
+  <h2>Transmission coefficient</h2>
+  <p>Squaring the transmitted amplitude, |t|², gives the tunnelling probability. It has a closed form:</p>
+  <div class="formula-block">
+    $$T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}, \qquad \kappa=\sqrt{\frac{2m(V_0-E)}{\hbar^2}} \quad (E<V_0)$$
+  </div>
+  <div class="formula-block alt">
+    $$T=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}, \qquad q=\sqrt{\frac{2m(E-V_0)}{\hbar^2}} \quad (E>V_0)$$
+  </div>
+  <div class="def-list">
+    <div class="row"><span class="sym">E</span><span class="desc">particle's kinetic energy, incident from the left</span></div>
+    <div class="row"><span class="sym">V₀</span><span class="desc">barrier height</span></div>
+    <div class="row"><span class="sym">a</span><span class="desc">barrier width</span></div>
+    <div class="row"><span class="sym">κ, q</span><span class="desc">decay constant inside the barrier (E&lt;V₀) or wave number above it (E&gt;V₀)</span></div>
+    <div class="row"><span class="sym">T, R</span><span class="desc">transmission and reflection probabilities; T + R = 1 always</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>T as a function of energy</h2>
+  <p>A single wavefunction snapshot hides a second story: above V₀ the particle is classically free, yet T still oscillates instead of sitting at 1 — the barrier acts like a thin-film interferometer for matter waves, fully transmitting only at resonance widths qa = nπ.</p>
+  <div class="panel" style="margin-top:14px;">
+    <div id="tCurve" style="width:100%;height:320px;"></div>
+    <div style="display:flex; gap:24px; margin-top:12px; flex-wrap:wrap;">
+      <div class="control" style="flex:1; min-width:180px; margin-bottom:0;">
+        <label>Barrier height V₀ <span class="val" id="cValV">0.500</span></label>
+        <input type="range" id="cV0" min="0.05" max="2.0" step="0.01" value="0.500">
+      </div>
+      <div class="control" style="flex:1; min-width:180px; margin-bottom:0;">
+        <label>Barrier width a <span class="val" id="cValA">0.500</span></label>
+        <input type="range" id="cA" min="0.05" max="1.0" step="0.01" value="0.500">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Where this actually matters</h2>
+  <div class="example-grid">
+    <div class="example"><span class="num">01</span><h4>Scanning Tunnelling Microscope</h4><p>A metal tip is held nanometres above a surface; the vacuum gap is the barrier. Tunnelling current depends exponentially on gap width, so the STM images individual atoms by tracking that current.</p></div>
+    <div class="example"><span class="num">02</span><h4>Tunnel diodes</h4><p>A heavily-doped p-n junction thin enough for electrons to tunnel across gives a negative-resistance region used in high-frequency oscillators.</p></div>
+    <div class="example"><span class="num">03</span><h4>Alpha decay</h4><p>An alpha particle inside a nucleus is trapped by the strong force but tunnels through the Coulomb barrier — Gamow's 1928 model explained why decay half-lives span 20+ orders of magnitude.</p></div>
+    <div class="example"><span class="num">04</span><h4>Stellar fusion</h4><p>Protons in the Sun's core don't have enough thermal energy to overcome their mutual repulsion classically; fusion proceeds because they tunnel through it, slowly enough to make the Sun last billions of years.</p></div>
+    <div class="example"><span class="num">05</span><h4>Flash memory</h4><p>NAND flash writes and erases a bit by forcing electrons to tunnel through a thin oxide layer onto a floating gate, where they stay trapped once the field is removed.</p></div>
+    <div class="example"><span class="num">06</span><h4>Gate leakage</h4><p>The flip side: in modern transistors the insulating oxide is now thin enough that electrons tunnel through it unintentionally, wasting power — a hard limit on how small a chip can go.</p></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tunneling_theory.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Harmonic Oscillator — Theory{% endblock %}
+{% block content %}
+<div class="theory-hero">
+  <div>
+    <span class="tag">Theory · 03</span>
+    <h1>Quantum Harmonic Oscillator</h1>
+    <p>Almost any smooth potential looks like a parabola near its minimum, which is why this one solvable system shows up everywhere: a vibrating molecular bond, an atom in an optical trap, a mode of the electromagnetic field. Unlike the box, the walls here are soft — the wavefunction leaks into the classically forbidden region on both sides.</p>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 400 200"><path d="M40,180 Q200,-10 360,180" stroke="#fbbf24" stroke-width="1.6" fill="none" opacity=".5"/>
+      <path d="M130,120 Q170,70 200,120 T270,120" stroke="#5eead4" stroke-width="2.5" fill="none"/></svg>
+  </div>
+</div>
+
+<div class="section">
+  <h2>An evenly-spaced ladder</h2>
+  <p>The potential is $V(x)=\tfrac12 m\omega^2x^2$. Solving $-\tfrac{\hbar^2}{2m}\psi''+\tfrac12 m\omega^2x^2\psi=E\psi$ gives wavefunctions built from Hermite polynomials $H_n$, and — unlike the particle in a box — energy levels spaced by a constant gap, ħω:</p>
+  <div class="formula-block">
+    $$\psi_n(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^n n!}}\,H_n\!\left(\sqrt{\tfrac{m\omega}{\hbar}}x\right)e^{-\frac{m\omega x^2}{2\hbar}}, \qquad E_n=\left(n+\tfrac12\right)\hbar\omega$$
+  </div>
+  <div class="def-list">
+    <div class="row"><span class="sym">ω</span><span class="desc">classical angular frequency of the oscillator, $\omega=\sqrt{k_{spring}/m}$</span></div>
+    <div class="row"><span class="sym">Hₙ</span><span class="desc">the n-th physicists' Hermite polynomial</span></div>
+    <div class="row"><span class="sym">n</span><span class="desc">quantum number, n = 0, 1, 2, …</span></div>
+    <div class="row"><span class="sym">E₀</span><span class="desc">zero-point energy $=\tfrac12\hbar\omega$ — the system can never have exactly zero energy, even at absolute zero</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Step through the levels</h2>
+  <div class="panel" style="margin-top:14px;">
+    <div id="oscChart" style="width:100%;height:340px;"></div>
+    <div style="display:flex; gap:24px; margin-top:14px; flex-wrap:wrap; align-items:flex-end;">
+      <div class="control" style="flex:1; min-width:160px; margin-bottom:0;">
+        <label>Quantum number n <span class="val" id="oscValN">0</span></label>
+        <input type="range" id="oscN" min="0" max="5" step="1" value="0">
+      </div>
+      <div class="control" style="flex:1; min-width:160px; margin-bottom:0;">
+        <label>Angular frequency ω <span class="val" id="oscValW">1.000</span></label>
+        <input type="range" id="oscW" min="0.3" max="2.0" step="0.05" value="1.0">
+      </div>
+      <div class="mono" id="oscE" style="color:var(--amp); font-size:.95rem; padding-bottom:6px;">E = —</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Where this actually matters</h2>
+  <div class="example-grid">
+    <div class="example"><span class="num">01</span><h4>Molecular vibration spectroscopy</h4><p>Chemical bonds vibrate like tiny springs; the evenly-spaced levels predict the sharp IR absorption lines used to identify molecules.</p></div>
+    <div class="example"><span class="num">02</span><h4>Phonons in solids</h4><p>Lattice vibrations in a crystal are quantised exactly this way — "phonon" is just the name for one quantum of vibrational energy, ħω.</p></div>
+    <div class="example"><span class="num">03</span><h4>Laser cavity photon modes</h4><p>Each electromagnetic mode of a cavity is mathematically a harmonic oscillator; this is where the idea of a photon as "one quantum of a field mode" comes from.</p></div>
+    <div class="example"><span class="num">04</span><h4>Trapped-ion qubits</h4><p>Ions held in electromagnetic traps sit in an oscillator potential; their vibrational levels are used as an auxiliary qubit to entangle multiple ions in a quantum computer.</p></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/oscillator.js') }}"></script>
+{% endblock %}

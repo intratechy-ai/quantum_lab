@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Tunnelling Simulator — Quantum Lab{% endblock %}
+{% block content %}
+<span class="tag">Graphical · Interactive</span>
+<h1 style="font-size:2.1rem;">Rectangular Barrier Tunnelling</h1>
+<p style="max-width:680px;">Drag any slider — the Python backend re-solves the 4×4 boundary-matching system and streams back the wavefunction, live. Blue is the wave before and inside the barrier; magenta is the transmitted wave beyond it.</p>
+
+<div class="sim-grid" style="margin-top:26px;">
+  <div class="panel sim-chart">
+    <div id="chart" style="width:100%;height:420px;"></div>
+  </div>
+
+  <div class="panel">
+    <div class="control">
+      <label>Particle energy <span class="mono">E</span> <span class="val" id="valE">0.300</span></label>
+      <input type="range" id="E" min="0.02" max="2.0" step="0.001" value="0.300">
+    </div>
+    <div class="control">
+      <label>Barrier height <span class="mono">V₀</span> <span class="val" id="valV">0.500</span></label>
+      <input type="range" id="V0" min="0.02" max="2.0" step="0.001" value="0.500">
+    </div>
+    <div class="control">
+      <label>Barrier width <span class="mono">a</span> <span class="val" id="valA">0.500</span></label>
+      <input type="range" id="a" min="0.01" max="1.0" step="0.01" value="0.500">
+    </div>
+
+    <div class="readout" id="readout">
+      <div class="r"><span>Transmission&nbsp;T</span><span class="v" id="outT">—</span></div>
+      <div class="r"><span>Reflection&nbsp;R</span><span class="v" id="outR">—</span></div>
+      <div class="r"><span>T + R (should be 1)</span><span class="v" id="outSum">—</span></div>
+      <div class="r"><span>Transmitted&nbsp;|t|</span><span class="v t" id="outT2">—</span></div>
+      <div class="r"><span>Wave number&nbsp;k</span><span class="v" id="outK">—</span></div>
+      <div class="r"><span>Decay&nbsp;κ (E&lt;V₀)</span><span class="v" id="outKap">—</span></div>
+    </div>
+
+    <div class="formula-block" style="margin-top:18px;">
+      <div id="liveFormula">$$T=\dfrac{1}{1+\dfrac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}}$$</div>
+    </div>
+    <p style="font-size:.82rem;">Full derivation on the <a href="{{ url_for('theory_tunneling') }}" style="color:var(--violet);">theory page</a>.</p>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/simulator.js') }}"></script>
+{% endblock %}

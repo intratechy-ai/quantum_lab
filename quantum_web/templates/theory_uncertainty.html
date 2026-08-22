@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Uncertainty Principle — Theory{% endblock %}
+{% block content %}
+<div class="theory-hero">
+  <div>
+    <span class="tag">Theory · 04</span>
+    <h1>Heisenberg Uncertainty Principle</h1>
+    <p>This isn't a statement about clumsy measuring instruments — it's a property of waves. A wave localised to a narrow spike is built from many superposed wavelengths, and a wave built from one clean wavelength is spread out forever. Position and momentum are Fourier partners, so you can never pin down both at once.</p>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 400 200"><path d="M40,140 Q120,140 150,60 Q180,-10 200,-10 Q220,-10 250,60 Q280,140 360,140" stroke="#f472b6" stroke-width="2.5" fill="none"/>
+      <path d="M40,160 Q200,60 360,160" stroke="#5eead4" stroke-width="1.6" fill="none" opacity=".5" stroke-dasharray="3 5"/></svg>
+  </div>
+</div>
+
+<div class="section">
+  <h2>The trade-off, made exact</h2>
+  <p>For a Gaussian wave packet — the shape that comes closest to "localised" in both spaces at once — the position and momentum spreads satisfy the inequality with equality, making it the ideal case to visualise:</p>
+  <div class="formula-block">
+    $$\Delta x\,\Delta p \geq \frac{\hbar}{2}$$
+  </div>
+  <div class="formula-block alt">
+    $$\psi(x)=\left(\frac{1}{2\pi\sigma_x^2}\right)^{1/4} e^{-x^2/4\sigma_x^2}\,e^{ik_0x}, \qquad \sigma_p=\frac{\hbar}{2\sigma_x}$$
+  </div>
+  <div class="def-list">
+    <div class="row"><span class="sym">Δx, σₓ</span><span class="desc">standard deviation of the position probability distribution</span></div>
+    <div class="row"><span class="sym">Δp, σₚ</span><span class="desc">standard deviation of the momentum probability distribution</span></div>
+    <div class="row"><span class="sym">k₀</span><span class="desc">carrier wave number — the packet's mean momentum, ħk₀</span></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Squeeze one, the other pushes back</h2>
+  <div class="panel" style="margin-top:14px;">
+    <div id="uncChart" style="width:100%;height:320px;"></div>
+    <div class="control" style="margin-top:14px; margin-bottom:0;">
+      <label>Position spread σₓ <span class="val" id="uncValS">1.500</span></label>
+      <input type="range" id="uncSigma" min="0.3" max="3.0" step="0.05" value="1.5">
+    </div>
+    <div class="readout" style="margin-top:14px;">
+      <div class="r"><span>σₓ</span><span class="v" id="uncSx">—</span></div>
+      <div class="r"><span>σₚ = ħ / 2σₓ</span><span class="v" id="uncSp">—</span></div>
+      <div class="r"><span>σₓ · σₚ</span><span class="v t" id="uncProd">—</span></div>
+      <div class="r"><span>ħ / 2 (the floor)</span><span class="v" id="uncFloor">—</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Where this actually matters</h2>
+  <div class="example-grid">
+    <div class="example"><span class="num">01</span><h4>Electron microscope resolution</h4><p>Localising an electron tightly enough to resolve a small feature necessarily gives it momentum spread, setting a fundamental floor on imaging resolution.</p></div>
+    <div class="example"><span class="num">02</span><h4>Laser linewidth</h4><p>The energy-time version, ΔE·Δt ≥ ħ/2, means a laser pulse shortened in time (as in mode-locked lasers) must broaden in frequency — the basis of ultrafast optics.</p></div>
+    <div class="example"><span class="num">03</span><h4>Zero-point motion</h4><p>Because Δx and Δp can't both be zero, no quantum system — not even at absolute zero — can sit perfectly still at the bottom of a potential well.</p></div>
+    <div class="example"><span class="num">04</span><h4>Quantum-limited sensing</h4><p>Gravitational-wave detectors like LIGO push right up against this limit; squeezed-light techniques trade momentum uncertainty for position precision to detect fainter signals.</p></div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/uncertainty.js') }}"></script>
+{% endblock %}

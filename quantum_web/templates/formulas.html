@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Formula Reference — Quantum Lab{% endblock %}
+{% block content %}
+<span class="tag">Reference</span>
+<h1 style="font-size:2.1rem;">Formula Sheet</h1>
+<p style="max-width:680px;">Every equation used on this site, in one place, with every symbol defined. Built for quick lookup — for the full derivation of any of these, follow the link to its theory page.</p>
+
+<div class="panel" style="margin-top:24px; overflow-x:auto;">
+<table class="formula-table">
+<thead><tr><th>Topic</th><th>Formula</th><th>Symbols</th></tr></thead>
+<tbody>
+<tr>
+  <td><a href="{{ url_for('home') }}" style="color:var(--violet);">General</a></td>
+  <td>$-\dfrac{\hbar^2}{2m}\dfrac{d^2\psi}{dx^2}+V(x)\psi=E\psi$</td>
+  <td>Time-independent Schrödinger equation — the master equation every result on this site solves for a different V(x).</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_tunneling') }}" style="color:var(--violet);">Tunnelling</a></td>
+  <td>$T=\Big[1+\dfrac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\Big]^{-1}$</td>
+  <td>T = transmission probability, E&lt;V₀, κ = decay constant inside barrier</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_tunneling') }}" style="color:var(--violet);">Tunnelling</a></td>
+  <td>$T=\Big[1+\dfrac{V_0^2\sin^2(qa)}{4E(E-V_0)}\Big]^{-1}$</td>
+  <td>Same, for E&gt;V₀ — produces resonance oscillations in T</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_box') }}" style="color:var(--violet);">Particle in a box</a></td>
+  <td>$\psi_n(x)=\sqrt{2/L}\,\sin(n\pi x/L)$</td>
+  <td>L = box width, n = quantum number (1, 2, 3, …)</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_box') }}" style="color:var(--violet);">Particle in a box</a></td>
+  <td>$E_n=\dfrac{n^2\pi^2\hbar^2}{2mL^2}$</td>
+  <td>Discrete energy ladder; note $E_n\propto n^2$</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_oscillator') }}" style="color:var(--violet);">Harmonic oscillator</a></td>
+  <td>$\psi_n(x)=\Big(\dfrac{m\omega}{\pi\hbar}\Big)^{1/4}\dfrac{H_n(\xi)}{\sqrt{2^n n!}}e^{-\xi^2/2}$</td>
+  <td>ω = angular frequency, Hₙ = Hermite polynomial, $\xi=\sqrt{m\omega/\hbar}\,x$</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_oscillator') }}" style="color:var(--violet);">Harmonic oscillator</a></td>
+  <td>$E_n=(n+\tfrac12)\hbar\omega$</td>
+  <td>Evenly-spaced levels; $E_0=\tfrac12\hbar\omega$ is the zero-point energy</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_uncertainty') }}" style="color:var(--violet);">Uncertainty</a></td>
+  <td>$\Delta x\,\Delta p\geq \hbar/2$</td>
+  <td>Δx, Δp = standard deviations of position and momentum</td>
+</tr>
+<tr>
+  <td><a href="{{ url_for('theory_debroglie') }}" style="color:var(--violet);">de Broglie</a></td>
+  <td>$\lambda=h/p=h/mv$</td>
+  <td>λ = matter wavelength, h = Planck's constant, p = momentum</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+{% endblock %}
